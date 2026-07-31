@@ -1,0 +1,189 @@
+/* ============================================================
+   Yves Computer Company — styles
+   Direction: MONO (monochrome). Font: Departure Mono.
+   Light is default; dark applied via prefers-color-scheme.
+   ============================================================ */
+
+@font-face {
+  font-family: "Departure Mono";
+  src: url("/fonts/DepartureMono-Regular.woff2") format("woff2"),
+       url("/fonts/DepartureMono-Regular.woff") format("woff");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --font: "Departure Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --maxw: 1080px;
+
+  /* light (default) */
+  --bg:     #f4f3f0;
+  --bg-2:   #ebeae5;
+  --fg:     #15161a;
+  --muted:  #74767d;
+  --accent: #000000;   /* the only "bright" — caret, links, dot */
+  --border: #e2e1db;
+  --hair:   #eceae5;
+  --line:   rgba(0, 0, 0, 0.025);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg:     #0c0d0f;
+    --bg-2:   #141619;
+    --fg:     #ececed;
+    --muted:  #797c84;
+    --accent: #ffffff;
+    --border: #23262d;
+    --hair:   #1b1e23;
+    --line:   rgba(255, 255, 255, 0.022);
+  }
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font);
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: geometricPrecision;
+}
+
+svg { display: block; }
+
+.wrap { width: 100%; max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* the logo mark follows text colour: white (dark) / black (light) */
+.mk { color: var(--fg); line-height: 0; }
+
+/* ---------- logo lockup ---------- */
+.lockup { display: inline-flex; align-items: center; gap: 14px; }
+.wordmark { display: flex; flex-direction: column; line-height: 1; }
+.wordmark .n1 { font-size: 16px; letter-spacing: .02em; }
+.wordmark .n2 { font-size: 10px; letter-spacing: .3em; text-transform: uppercase; color: var(--muted); margin-top: 4px; }
+
+/* ---------- top bar ---------- */
+.topbar { padding: 26px 0; }
+.topbar .row { display: flex; align-items: center; gap: 18px; }
+.brand { display: flex; align-items: center; gap: 11px; font-size: 14px; letter-spacing: .02em; color: var(--fg); text-decoration: none; }
+.topbar .sp { flex: 1; }
+.nav-links { display: flex; align-items: center; gap: 20px; }
+.topbar a.nav { color: var(--muted); text-decoration: none; font-size: 13px; }
+.topbar a.nav:hover { color: var(--fg); }
+
+/* ---------- language switcher ---------- */
+.lang { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; letter-spacing: .02em; }
+.lang-item { display: inline-flex; align-items: center; gap: 6px; }
+.lang-sep { color: var(--border); }
+.lang a { color: var(--muted); text-decoration: none; }
+.lang a:hover { color: var(--fg); }
+.lang-cur { color: var(--fg); }
+
+/* ---------- page shell ---------- */
+.page { flex: 1; }
+
+/* ---------- hero ---------- */
+.hero { flex: 1; display: flex; align-items: center; }
+.hero .wrap { padding-top: 40px; padding-bottom: 80px; }
+.eyebrow { display: inline-flex; align-items: center; gap: 9px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--muted); margin-bottom: 34px; }
+.eyebrow .dot { width: 6px; height: 6px; background: var(--accent); display: inline-block; }
+
+h1 {
+  font-weight: 400; letter-spacing: -.02em; margin: 0 0 40px;
+  font-size: clamp(40px, 8.5vw, 92px); line-height: 1.02;
+}
+
+/* the highlighted word — hovering blacks out the whole page; only it survives, in white.
+   A fixed veil covers everything; the word is lifted above it. */
+.blackout-veil {
+  position: fixed; inset: 0; z-index: 40;
+  background: #000; opacity: 0; pointer-events: none;
+  transition: opacity .2s ease;
+}
+.blackout-veil.is-on { opacity: 1; }
+
+/* monospace keeps each glyph one cell wide, so scrambling never shifts layout */
+.t-hl {
+  position: relative; z-index: 1; display: inline-block; cursor: pointer; outline: none;
+  transition: color .15s ease;
+}
+.t-hl.is-lit { z-index: 50; color: #fff; text-shadow: 0 0 12px rgba(255, 255, 255, .35); }
+
+/* ---------- hero CTA ---------- */
+.cta { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.go { color: var(--fg); text-decoration: none; font-size: 15px; border-bottom: 1px solid var(--accent); padding-bottom: 4px; }
+.go:hover { color: var(--muted); border-color: var(--muted); }
+
+/* ---------- footer ---------- */
+.footer { border-top: 1px solid var(--border); }
+.footer .wrap { padding: 40px 24px 28px; }
+.foot-grid { display: grid; grid-template-columns: 1fr auto; gap: 32px; align-items: start; }
+.foot-brand { display: flex; flex-direction: column; gap: 12px; }
+.foot-tag { color: var(--muted); font-size: 13px; margin: 0; max-width: 38ch; }
+.foot-nav { display: flex; flex-direction: column; gap: 10px; text-align: right; }
+.foot-nav a { color: var(--muted); text-decoration: none; font-size: 13px; }
+.foot-nav a:hover { color: var(--fg); }
+.foot-bottom { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 36px; padding-top: 20px; border-top: 1px solid var(--border); }
+.foot-bottom .sp { flex: 1; }
+.copy { color: var(--muted); font-size: 13px; }
+
+/* ============================================================
+   Privacy page
+   ============================================================ */
+.legal { flex: 1; }
+.legal .wrap { max-width: 760px; padding-top: 64px; padding-bottom: 110px; }
+.legal .eyebrow { margin-bottom: 12px; }
+.legal h1 { font-size: clamp(30px, 6vw, 52px); line-height: 1.05; margin: 0 0 12px; }
+.legal .updated { color: var(--muted); font-size: 13px; margin: 0 0 44px; }
+.legal h2 { font-size: 19px; font-weight: 400; margin: 44px 0 14px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+.legal h2 .num { color: var(--accent); margin-right: 12px; }
+.legal p, .legal li { font-size: 15px; }
+.legal p { margin: 0 0 16px; }
+.legal ul { margin: 0 0 16px; padding-left: 22px; }
+.legal li { margin-bottom: 8px; }
+.legal a.inline { color: var(--fg); text-decoration: underline; text-underline-offset: 3px; }
+.legal a.inline:hover { color: var(--muted); }
+.legal strong { font-weight: 400; color: var(--accent); }
+.legal .callout { border: 1px solid var(--border); background: var(--bg-2); padding: 18px 20px; margin: 0 0 36px; font-size: 14px; line-height: 1.6; }
+
+/* ---------- responsive ---------- */
+@media (max-width: 760px) {
+  .hero .wrap { padding-top: 28px; padding-bottom: 64px; }
+  .legal .wrap { padding-top: 48px; padding-bottom: 80px; }
+}
+@media (max-width: 560px) {
+  .wrap { padding: 0 20px; }
+  .topbar { padding: 20px 0; }
+  .topbar .nav-links.hide-sm { display: none; }
+  .hero .wrap { padding-top: 20px; padding-bottom: 52px; }
+  .eyebrow { margin-bottom: 24px; }
+  h1 { margin-bottom: 30px; }
+  .cta { gap: 16px 20px; }
+  .foot-grid { grid-template-columns: 1fr; }
+  .foot-nav { text-align: left; flex-direction: row; flex-wrap: wrap; gap: 16px 20px; }
+  .foot-bottom { flex-direction: column; align-items: flex-start; gap: 14px; }
+  .foot-bottom .sp { display: none; }
+  .legal h2 { margin-top: 36px; }
+}
+@media (max-width: 380px) {
+  h1 { font-size: 34px; }
+  .steps { grid-template-columns: 1fr; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blackout-veil { transition: none; }
+  * { transition-duration: .001ms !important; }
+}
