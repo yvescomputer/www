@@ -32,6 +32,7 @@ export interface Translation {
     eyebrow: string
     lead: string
     highlight: string
+    trail: string
     ctaPrimary: string
   }
   footer: {

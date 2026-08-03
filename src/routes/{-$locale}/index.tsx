@@ -78,7 +78,8 @@ function Home() {
                 onTouchEnd={() => setLit(false)}
               >
                 {text}
-              </span>
+              </span>{' '}
+              {t.hero.trail}
             </h1>
 
             <div className="cta">

@@ -19,8 +19,9 @@ export const de: Translation = {
   },
   hero: {
     eyebrow: 'Entwickler-Tools · gegründet 2026',
-    lead: 'Wir bauen Werkzeuge, die',
-    highlight: 'liefern',
+    lead: 'Die Infrastruktur hinter',
+    highlight: 'autonomer',
+    trail: 'Software.',
     ctaPrimary: 'Schreib uns →',
   },
   footer: {

@@ -19,8 +19,9 @@ export const en: Translation = {
   },
   hero: {
     eyebrow: 'Developer tools · est. 2026',
-    lead: 'We build tools that',
-    highlight: 'ship',
+    lead: 'The infrastructure behind',
+    highlight: 'autonomous',
+    trail: 'software.',
     ctaPrimary: 'Get in touch →',
   },
   footer: {
