@@ -10,7 +10,7 @@ export type Locale = (typeof LOCALES)[number]
 /** Locale used when the URL carries no locale prefix (e.g. `/`, `/privacy`). */
 export const DEFAULT_LOCALE: Locale = 'en'
 
-export const CONTACT_EMAIL = 'sami.hindi@yves.computer'
+export { COMPANY, EMAILS, PRODUCTS } from './company'
 
 export const translations: Record<Locale, Translation> = { en, de }
 

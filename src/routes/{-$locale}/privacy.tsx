@@ -1,6 +1,7 @@
 import type { ReactNode } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { resolveLocale, translations, useT, CONTACT_EMAIL } from '../../i18n'
+import { COMPANY, EMAILS, resolveLocale, translations, useT } from '../../i18n'
+import { SiteChrome } from '../../components/SiteChrome'
 import type { RichText } from '../../i18n/types'
 
 export const Route = createFileRoute('/{-$locale}/privacy')({
@@ -21,8 +22,8 @@ function Rich({ parts }: Readonly<{ parts: RichText }>) {
   const nodes: ReactNode[] = parts.map((part, i) => {
     if (typeof part === 'string') return <span key={i}>{part}</span>
     return (
-      <a key={i} className="inline" href={`mailto:${CONTACT_EMAIL}`}>
-        {CONTACT_EMAIL}
+      <a key={i} className="inline" href={`mailto:${EMAILS.legal}`}>
+        {EMAILS.legal}
       </a>
     )
   })
@@ -33,6 +34,7 @@ function Privacy() {
   const t = useT()
 
   return (
+    <SiteChrome>
     <main className="legal">
       <div className="wrap">
         <div className="eyebrow">
@@ -40,6 +42,14 @@ function Privacy() {
         </div>
         <h1>{t.privacy.title}</h1>
         <p className="updated">{t.privacy.updated}</p>
+
+        <p className="controller">
+          <span className="label">{t.privacy.controller}</span>
+          {COMPANY.legalName}, {COMPANY.address.join(', ')} ·{' '}
+          <a className="inline" href={`mailto:${EMAILS.legal}`}>
+            {EMAILS.legal}
+          </a>
+        </p>
 
         <div className="callout">
           <strong>{t.privacy.short}</strong>
@@ -58,5 +68,6 @@ function Privacy() {
         ))}
       </div>
     </main>
+    </SiteChrome>
   )
 }

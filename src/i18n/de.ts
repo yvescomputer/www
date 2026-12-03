@@ -1,37 +1,60 @@
 import type { Translation } from './types'
 
-const EMAIL = 'sami.hindi@yves.computer'
-
 export const de: Translation = {
   lang: 'de',
   nav: {
     home: 'Start',
     privacy: 'Datenschutz',
+    imprint: 'Impressum',
     contact: 'Kontakt',
   },
   meta: {
     siteName: 'Yves Computer Company',
-    homeTitle: 'Yves Computer Company — Entwickler-Tools',
-    homeDesc: 'Eine kleine Firma, die Entwickler-Tools baut. Erstes Release 2026.',
+    homeTitle: 'Yves Computer Company',
+    homeDesc: 'Wir machen Shiori, SupoClip und Akatsuki: Software, die Menschen jeden Tag nutzen.',
     privacyTitle: 'Datenschutz — Yves Computer Company',
     privacyDesc:
       'Wir erheben ausschließlich anonyme Website-Analytics — keine Konten, kein Ad-Tracking, nichts wird verkauft.',
+    imprintTitle: 'Impressum — Yves Computer Company',
+    imprintDesc: 'Rechtliche Angaben zur Yves Computer Company LLC.',
   },
-  hero: {
-    eyebrow: 'Entwickler-Tools · gegründet 2026',
-    lead: 'Die Infrastruktur hinter',
-    highlight: 'autonomer',
-    trail: 'Software.',
-    ctaPrimary: 'Schreib uns →',
+  stage: {
+    scroll: 'scrollen',
+    lead: 'Wir bauen Software, die Menschen jeden Tag',
+    highlight: 'nutzen',
+    trail: '.',
+    productsIntro: 'Was wir bisher gebaut haben:',
+    products: {
+      shiori: 'Jedes KI-Modell, ein Chat.',
+      supoclip: 'Lange Videos rein, kurze Clips raus.',
+      akatsuki: 'E-Mail im Tempo deiner Tastatur.',
+    },
+    turtles: 'Ys, bis ganz nach unten.',
+    inside: 'Jetzt bist du im Pixel.',
+  },
+  end: {
+    hello: 'Sag hallo.',
+    general: 'Allgemein',
+    legal: 'Rechtliches',
+    founder: 'Gründer',
+    rebuild: 'Nochmal bauen ↑',
   },
   footer: {
-    tagline: 'Wir bauen Entwickler-Tools.',
     rights: 'Alle Rechte vorbehalten.',
+  },
+  imprint: {
+    eyebrow: 'Yves Computer Company',
+    title: 'Impressum',
+    form: 'Limited Liability Company (LLC) nach dem Recht des US-Bundesstaates Delaware.',
+    represented: 'Vertreten durch',
+    contact: 'Kontakt',
+    responsible: 'Verantwortlich für den Inhalt',
   },
   privacy: {
     eyebrow: 'Yves Computer Company',
     title: 'Datenschutzerklärung',
-    updated: 'Gültig ab 16. Juni 2026',
+    updated: 'Gültig ab 3. Dezember 2026',
+    controller: 'Verantwortlicher',
     short:
       'Kurz gesagt: Das Einzige, was wir erheben, sind anonyme Website-Analytics. Keine Konten, keine Formulare, keine persönlichen Daten, kein Ad-Tracking, und wir verkaufen oder trainieren nie etwas.',
     sections: [
@@ -78,4 +101,3 @@ export const de: Translation = {
   },
 }
 
-export { EMAIL }

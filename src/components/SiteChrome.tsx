@@ -2,11 +2,11 @@ import type { ReactNode } from 'react'
 import { Logo, Ymark } from './Logo'
 import { LocaleLink } from './LocaleLink'
 import { LangSwitcher } from './LangSwitcher'
-import { CONTACT_EMAIL, useT } from '../i18n'
+import { COMPANY, EMAILS, useT } from '../i18n'
 
 /**
- * Shared header + footer wrapped around each page's content. Rendered once by
- * the locale layout route, so individual pages stay focused on their sections.
+ * Header + footer for the plain text pages (privacy, imprint). The home page
+ * is a full-bleed scroll piece and doesn't use this.
  */
 export function SiteChrome({ children }: Readonly<{ children: ReactNode }>) {
   const t = useT()
@@ -27,7 +27,10 @@ export function SiteChrome({ children }: Readonly<{ children: ReactNode }>) {
             <LocaleLink to="/privacy" className="nav">
               {t.nav.privacy}
             </LocaleLink>
-            <a className="nav" href={`mailto:${CONTACT_EMAIL}`}>
+            <LocaleLink to="/imprint" className="nav">
+              {t.nav.imprint}
+            </LocaleLink>
+            <a className="nav" href={`mailto:${EMAILS.hello}`}>
               {t.nav.contact}
             </a>
           </nav>
@@ -42,16 +45,27 @@ export function SiteChrome({ children }: Readonly<{ children: ReactNode }>) {
           <div className="foot-grid">
             <div className="foot-brand">
               <Logo size={22} />
-              <p className="foot-tag">{t.footer.tagline}</p>
+              <address className="foot-tag">
+                {COMPANY.legalName}
+                {COMPANY.address.map((line) => (
+                  <span key={line}>
+                    <br />
+                    {line}
+                  </span>
+                ))}
+              </address>
             </div>
             <nav className="foot-nav" aria-label="Footer">
               <LocaleLink to="/">{t.nav.home}</LocaleLink>
               <LocaleLink to="/privacy">{t.nav.privacy}</LocaleLink>
-              <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+              <LocaleLink to="/imprint">{t.nav.imprint}</LocaleLink>
+              <a href={`mailto:${EMAILS.hello}`}>{EMAILS.hello}</a>
             </nav>
           </div>
           <div className="foot-bottom">
-            <span className="copy">© {year} Yves Computer Company · {t.footer.rights}</span>
+            <span className="copy">
+              © {year} {COMPANY.legalName} · {t.footer.rights}
+            </span>
             <span className="sp" />
             <LangSwitcher />
           </div>

@@ -1,14 +1,13 @@
 # Yves Computer Company
 
-Marketing site for **Yves Computer Company**, a small **developer-tools
-company**. Built with **TanStack Start** (React + Vite, file-based routing, SSR).
+Company site for **Yves Computer Company LLC**, the company behind
+[Shiori](https://www.shiori.ai), [SupoClip](https://www.supoclip.com) and
+[Akatsuki](https://akatsuki.vc). Built with **TanStack Start** (React + Vite,
+file-based routing, SSR).
 
-> Tagline: **We build tools that ship.**
-
-The company is **pre-product**: no tools have shipped yet, so the home page is
-deliberately minimal — headline plus a contact band, nothing else. When the
-first tool ships, add a `/tools` route and a `tools` block to the dictionaries
-in `src/i18n/`.
+The home page is not a landing page; nothing is sold here. It is one long
+scroll piece that builds the pixel-Y logo (see "Home page" below), ending in
+the contact and legal details.
 
 Languages: **English** (default) and **German** (`/de`).
 
@@ -81,14 +80,16 @@ src/
     Logo.tsx               pixel-Y mark + wordmark lockup
     LocaleLink.tsx         <Link> that prefixes its `to` with the active locale
     LangSwitcher.tsx       EN / DE toggle (preserves the current path)
-    SiteChrome.tsx         shared header + footer (rendered by the layout route)
+    PixelStage.tsx         the scroll-built logo: canvas renderer, timeline, captions, HUD
+    SiteChrome.tsx         header + footer for the privacy and imprint pages
   i18n/                    dictionaries + helpers (see above)
   routes/
     __root.tsx             <html> shell, <head>, global styles, dynamic lang
     {-$locale}.tsx         locale layout: validates locale, wraps pages in chrome
     {-$locale}/
-      index.tsx            home (hero · contact band)
+      index.tsx            home (PixelStage · inverted contact section)
       privacy.tsx          /privacy — short, honest privacy policy
+      imprint.tsx          /imprint — legal entity, address, representative
   router.tsx               router factory
   styles.css               design tokens + all component styles
 vite.config.ts
@@ -100,11 +101,15 @@ vite.config.ts
 
 - **`/`** (`/de`) — home.
 - **`/privacy`** (`/de/privacy`) — privacy policy.
+- **`/imprint`** (`/de/imprint`) — imprint / Impressum.
 
 ## Content / contact
 
-- Contact (all): `sami.hindi@yves.computer`
-- Founded: 2026 · remote-first · pre-product
+Company facts (legal name, address, emails, product list) live in
+`src/i18n/company.ts`; product blurbs are translated in the dictionaries.
+
+- Legal entity: Yves Computer Company LLC (Delaware), 8 The Green Suite B, Dover, Delaware, USA
+- `hello@yves.computer` general · `legal@yves.computer` privacy/legal · `sami.hindi@yves.computer` founder
 
 ## Design direction — "Mono"
 
@@ -127,11 +132,43 @@ Light is the default; dark is applied automatically via `prefers-color-scheme`.
 
 There is **no chromatic accent** — the brand is intentionally black/white only.
 
-### Hero signature
+## Home page — the pixel
 
-Hovering/focusing the highlighted word ("ship" / "liefern") blacks out the whole
-page; only that word survives, in white. Monospace keeps each glyph one cell
-wide, so the scramble never shifts layout. Respects `prefers-reduced-motion`.
+`src/components/PixelStage.tsx`. A sticky, full-screen canvas inside a tall
+track; scroll position (in "screens", `u`, eased toward the target) scrubs a
+fixed timeline, so scrolling up plays it backwards:
+
+1. one pixel blinks in the centre, nothing else on screen
+2. the other six pixels of the Y pop in; the wordmark types itself out
+3. every pixel carves itself into a Y: 7 → 49 → 343 pixels (hero line)
+4. product list
+5. the camera zooms into the centre, Ys carving as it goes ("Ys all the way down")
+6. carving stops and the centre pixel, the one that blinked first, fills the
+   screen, which hands off to the inverted contact/legal section
+
+Text over the canvas is white with `mix-blend-mode: difference`, so it reads on
+both bg and pixels in light and dark. The HUD shows how many pixels are on
+screen and the zoom factor. Timings live in the constants at the top of the
+file. With `prefers-reduced-motion` there is no zoom or easing; the screen
+fades to the pixel colour instead.
+
+Extras, also in `PixelStage.tsx`:
+
+- **Impatient pixel:** if nobody scrolls for 8 s, the first pixel hops (squash
+  and stretch), then goes back to blinking. Repeats every 9–15 s while idle.
+- **Products live in pixels:** each product owns one pixel of the big Y
+  (`PRODUCT_PIXEL`: Shiori top-left, SupoClip top-right, Akatsuki bottom of the
+  stem). Hovering or focusing a product blinks it, about twice a second.
+- **CRT slip:** scrolling faster than about 2.5 screens/s slides random rows
+  sideways (wrapping around), with the odd inverted scan line at high speed; it
+  settles as the easing catches up.
+- **Favicon:** the tab icon builds along: 1 → 7 pixels, then the 49-pixel Y of
+  Ys, then one solid pixel at the end. Restored when you leave the page.
+
+The hop and the CRT slip are off with `prefers-reduced-motion`.
+
+The hero's highlighted word ("use" / "nutzen") keeps the old signature:
+hovering blacks out the page and only the word survives, scrambling.
 
 ## License
 

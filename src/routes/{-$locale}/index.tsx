@@ -1,6 +1,8 @@
-import { useEffect, useState } from 'react'
 import { createFileRoute } from '@tanstack/react-router'
-import { resolveLocale, translations, useT, CONTACT_EMAIL } from '../../i18n'
+import { COMPANY, EMAILS, resolveLocale, translations, useT } from '../../i18n'
+import { PixelStage } from '../../components/PixelStage'
+import { LocaleLink } from '../../components/LocaleLink'
+import { LangSwitcher } from '../../components/LangSwitcher'
 
 export const Route = createFileRoute('/{-$locale}/')({
   head: ({ params }) => {
@@ -15,81 +17,71 @@ export const Route = createFileRoute('/{-$locale}/')({
   component: Home,
 })
 
-const GLYPHS = 'ABCDEFGHKLMNPRSTUVXYZ#$%&*+<>/\\=?@01'
-
 function Home() {
   const t = useT()
-  const word = t.hero.highlight
-  const [lit, setLit] = useState(false)
-  const [text, setText] = useState(word)
+  const year = new Date().getFullYear()
 
-  useEffect(() => setText(word), [word])
-
-  // while lit, scramble the highlight word through random glyphs
-  useEffect(() => {
-    if (!lit) {
-      setText(word)
-      return
-    }
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (reduce) {
-      setText(word)
-      return
-    }
-    const id = setInterval(() => {
-      setText(
-        word
-          .split('')
-          .map((ch) =>
-            ch === ' '
-              ? ch
-              : Math.random() < 0.55
-                ? ch
-                : GLYPHS[Math.floor(Math.random() * GLYPHS.length)],
-          )
-          .join(''),
-      )
-    }, 55)
-    return () => clearInterval(id)
-  }, [lit, word])
+  const rebuild = () =>
+    window.scrollTo({
+      top: 0,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
 
   return (
-    <>
-      <div className={`blackout-veil${lit ? ' is-on' : ''}`} aria-hidden="true" />
+    <main className="home">
+      <h1 className="sr-only">{COMPANY.name}</h1>
 
-      <main className="page">
-        {/* ---------------- hero ---------------- */}
-        <section className="hero">
-          <div className="wrap">
-            <div className="eyebrow">
-              <span className="dot" /> {t.hero.eyebrow}
-            </div>
+      <PixelStage />
 
-            <h1>
-              {t.hero.lead}{' '}
-              <span
-                className={`t-hl${lit ? ' is-lit' : ''}`}
-                tabIndex={0}
-                onMouseEnter={() => setLit(true)}
-                onMouseLeave={() => setLit(false)}
-                onFocus={() => setLit(true)}
-                onBlur={() => setLit(false)}
-                onTouchStart={() => setLit(true)}
-                onTouchEnd={() => setLit(false)}
-              >
-                {text}
-              </span>{' '}
-              {t.hero.trail}
-            </h1>
+      {/* the pixel, from the inside */}
+      <section className="end" aria-label={t.nav.contact}>
+        <div className="end-in">
+          <p className="end-hello">{t.end.hello}</p>
+          <a className="end-mail" href={`mailto:${EMAILS.hello}`}>
+            {EMAILS.hello}
+          </a>
 
-            <div className="cta">
-              <a className="go" href={`mailto:${CONTACT_EMAIL}?subject=Hello`}>
-                {t.hero.ctaPrimary}
-              </a>
-            </div>
-          </div>
-        </section>
-      </main>
-    </>
+          <dl className="end-list">
+            <dt>{t.end.general}</dt>
+            <dd>
+              <a href={`mailto:${EMAILS.hello}`}>{EMAILS.hello}</a>
+            </dd>
+            <dt>{t.end.legal}</dt>
+            <dd>
+              <a href={`mailto:${EMAILS.legal}`}>{EMAILS.legal}</a>
+            </dd>
+            <dt>{t.end.founder}</dt>
+            <dd>
+              <a href={`mailto:${EMAILS.founder}`}>{EMAILS.founder}</a>
+            </dd>
+          </dl>
+
+          <address className="end-address">
+            {COMPANY.legalName}
+            {COMPANY.address.map((line) => (
+              <span key={line}>
+                <br />
+                {line}
+              </span>
+            ))}
+          </address>
+
+          <button type="button" className="rebuild" onClick={rebuild}>
+            {t.end.rebuild}
+          </button>
+        </div>
+
+        <footer className="end-foot">
+          <span>
+            © {year} {COMPANY.legalName}
+          </span>
+          <nav aria-label="Legal">
+            <LocaleLink to="/privacy">{t.nav.privacy}</LocaleLink>
+            <LocaleLink to="/imprint">{t.nav.imprint}</LocaleLink>
+          </nav>
+          <LangSwitcher />
+        </footer>
+      </section>
+    </main>
   )
 }

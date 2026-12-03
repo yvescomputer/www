@@ -14,11 +14,12 @@ export const Route = createRootRoute({
     meta: [
       { charSet: 'utf-8' },
       { name: 'viewport', content: 'width=device-width, initial-scale=1' },
+      { name: 'color-scheme', content: 'light dark' },
       { title: 'Yves Computer Company' },
       {
         name: 'description',
         content:
-          'A small studio that designs and builds websites and product interfaces — and actually ships them.',
+          'We make Shiori, SupoClip and Akatsuki: software people use every day.',
       },
     ],
     links: [{ rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' }],

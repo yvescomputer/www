@@ -1,11 +1,10 @@
 import { Outlet, createFileRoute, redirect } from '@tanstack/react-router'
-import { SiteChrome } from '../components/SiteChrome'
 import { DEFAULT_LOCALE, isLocale } from '../i18n'
 
 /**
  * Optional-locale layout. Matches `/`, `/en`, and `/de` (plus deeper paths),
- * validates the locale segment, and wraps every page in the shared header +
- * footer via `<SiteChrome />`.
+ * and validates the locale segment. The home page is a full-bleed scroll piece;
+ * the legal pages wrap themselves in `<SiteChrome />`.
  *
  * English is the default locale and carries no prefix; German lives under
  * `/de`. Invalid segments (e.g. `/fr`) fall back to the English route.
@@ -23,9 +22,5 @@ export const Route = createFileRoute('/{-$locale}')({
 })
 
 function LocaleLayout() {
-  return (
-    <SiteChrome>
-      <Outlet />
-    </SiteChrome>
-  )
+  return <Outlet />
 }
